@@ -10,8 +10,16 @@ class StudentController extends Controller
 {   
   // Get
     public function index()
-    {
-        $students = student::all();
+    {   
+        $students = student::all()->map(function ($item){
+          return [
+            'id' => $item->id,
+            'name' => $item->name,
+            'course' => $item->course,
+            'email' => $item->email,
+            'phone' => $item->phone
+            ];
+        });
         if($students->count() > 0) 
         {
          return response()->json([
